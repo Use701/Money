@@ -1,0 +1,50 @@
+<p>My Money: $<span id="money">0</span></p>
+
+<button onclick="increaseCount()">Increase</button>
+<button onclick="decreaseCount()">Decrease</button>
+
+<script>
+let money = 0;
+const secretCode = "1234";
+
+function askForCode() {
+    let code = prompt("Enter code:");
+
+    if (code === secretCode) {
+        return true;
+    }
+
+    document.body.innerHTML = `
+        <div style="
+            position:fixed;
+            inset:0;
+            background:red;
+            color:white;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            flex-direction:column;
+            font-size:40px;
+            font-family:Arial;
+        ">
+            <h1>⚠ ACCESS DENIED ⚠</h1>
+            <p>Wrong Code</p>
+        </div>
+    `;
+    return false;
+}
+
+function increaseCount() {
+    if (!askForCode()) return;
+
+    money++;
+    document.getElementById("money").textContent = money;
+}
+
+function decreaseCount() {
+    if (!askForCode()) return;
+
+    money--;
+    document.getElementById("money").textContent = money;
+}
+</script>
